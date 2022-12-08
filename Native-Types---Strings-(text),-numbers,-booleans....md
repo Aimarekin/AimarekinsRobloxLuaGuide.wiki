@@ -108,7 +108,53 @@ Booleans can be useful when you're storing a state or configuring something. Eve
 ```lua
 print(8 == 8) -- true
 print(8 ~= 8) -- false
-print(not (7 > 6)) -- false, because 7>6 returns true and the not flips it to false.
+print(not (7 > 6)) -- false, because 7 > 6 returns true and the not flips it to false.
+```
+Under the hood, every value in Lua can be forced into a boolean. All values evaluate to the boolean `true`, except for `nil` and `false`, which evaluate to `false`. Values are forced into booleans under the hood in if conditions:
+```lua
+if 6 and 8 then -- "6 and 8" actually returns 8. 8 evaluates to true!
+    print("First condition met!")
+end
 
--- Every if statement results in a boolean
-if 0 > -2 then
+if 0 then -- 0 evaluates to true
+    print("Second condition met!")
+end
+
+if nil and 8 then -- "nil and 8" actually returns nil. nil evaluates to false!
+    print("Third condition won't be met.") -- This won't be printed
+end
+```
+If you want to force a value to become a boolean, you can do `not not value`. The first not will convert it into the opposite boolean, and the second will flip it back to what it actually evaluates to.
+```lua
+print(not not 0)    -- true
+print(not not "hi") -- true
+print(not not nil)  -- false
+```
+You can not do any math operations or concatenations with booleans. If you want to concatenate a boolean to a string, you will have to convert it to a string first:
+```lua
+print("This boolean is " .. tostring(false))
+-- This boolean is false
+```
+
+## nil
+`nil` is a special type: it's similar to boolean, but it doesn't switch on and off. It has only one state, and that is `nil`. It's meant to represent the nothingness, the void. In other languages, it's also called `null`, `undefined` or `None`. In other languages, you might find two nils instead, representing nothing and undefined. But in Lua these two concepts are the same, so there is only `nil`
+
+`nil` is often used to signify that something is missing because it's not set yet, doesn't apply or hasn't been specified. For example, if you try to find an object that doesn't exist with `:FindFirstChild()`, you'll get `nil`. Accessing a variable that doesn't exist returns nil. Initialising a variable but not giving it a value makes it be nil. Accessing a member of a table that doesn't exist will result in `nil`.
+```lua
+print(workspace:FindFirstChild("ObjectThatDoesntExist")) -- nil
+
+print(VariableThatDoesntExist) -- nil
+
+local myVal
+print(myVal) -- nil
+
+local myTable = {}
+print(myTable.MemberThatDoesntExist) -- nil
+```
+
+It's worth noting that `nil` doesn't have any members. Because accessing a variable that doesn't exist returns `nil`, we might see this if we make a typo:
+```lua
+print(gaem.Players.LocalPlayer)
+-- Error:1: attempt to index nil with 'Players'
+```
+This is because we've mistyped `game` as `gaem`. Because `gaem` doesn't exist, we get `nil`. And `nil` doesn't have an index called `Players`, causing the error.
