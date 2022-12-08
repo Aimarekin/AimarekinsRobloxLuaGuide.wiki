@@ -50,7 +50,15 @@ Declaring a number is as easy as typing it out. If you want to do math on a numb
 |/       |Division      |`6/2 = 3` |
 |^       |Exponentiation|`3^3 = 27`|
 
-There are more operations which aren't in this list: for example, square roots or logarithms. This is because these do not have an operator as they are less common or more difficult to transcribe, so they are done by functions instead.
+There are more operations which aren't in this list: for example, square roots or logarithms. This is because these do not have an operator as they are less common or more difficult to transcribe, so they are done by functions instead. These functions are stored under the `math` global. Below are some of the most common:
+```lua
+-- Returns the absolute value of x.
+math.abs(x)
+print(math.abs(12))  -- 12
+print(math.abs(-12)) -- -12
 
+-- 
+
+```
 ```lua
 local someNumber = 12
