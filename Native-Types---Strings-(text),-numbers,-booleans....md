@@ -49,6 +49,9 @@ Declaring a number is as easy as typing it out. If you want to do math on a numb
 |*       |Multiplication|`4*3 = 12`|
 |/       |Division      |`6/2 = 3` |
 |^       |Exponentiation|`3^3 = 27`|
+|%       |Modulo        |`13%5 = 3`|
+You probably already know all of these operators, except modulo. A division is the same as a fraction, exponentiation is a number multiplied by itself n times, and modulo is the remainder of the whole division of the two numbers. So for example, 13%5 equals 3 because the whole division of 15/3 is 2, and the remainder is 3.
+
 
 There are more operations which aren't in this list: for example, square roots or logarithms. This is because these do not have an operator as they are less common or more difficult to transcribe, so they are done by functions instead. These functions are stored under the `math` global. Below are some of the most common:
 ```lua
