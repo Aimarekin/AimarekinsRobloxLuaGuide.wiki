@@ -97,3 +97,18 @@ end
 -- nan
 -- Is NaN!
 ```
+
+## Booleans
+A boolean is a switch, that can be on or off. It's either `true` or `false`. These two are keywords through which you can access both booleans:
+```lua
+print(true)
+print(false)
+```
+Booleans can be useful when you're storing a state or configuring something. Every comparison in Lua results in a boolean:
+```lua
+print(8 == 8) -- true
+print(8 ~= 8) -- false
+print(not (7 > 6)) -- false, because 7>6 returns true and the not flips it to false.
+
+-- Every if statement results in a boolean
+if 0 > -2 then
