@@ -1,0 +1,56 @@
+Native Types - Strings (text), numbers, booleans...
+---
+Native types are the kinds of values that Lua gives us by default. A kind of value is, for example, a number, a piece text (which in programming we call strings), or a boolean (true and false). The main ones are nil, number, string, function, userdata and table.
+***
+Up until now, we've been using Lua's native types without knowing them. A type is a kind of value: for example, numbers and strings (which, remember, in programming means "text") are two different types. Each type is created in your code, internally stored and operated with differently. For example, you can multiply two numbers by each other, but you can't multiply two strings! Every value in Lua has a type. A **native** type is a type that the programming language (Lua) gives us by default. In Roblox Lua, there are more types — for example, a Part, a Player, a Model... But these aren't *native* types!
+
+You'll understand as we explain each type in detail:
+## Strings (Text)
+A string is, in programming terms, a piece of text. Whenever we want to show text in Lua, we use a string. A string is declared (created) by putting your text between two quotes (either double, `"text"`; or single `'text'`). You can also declare a string in a "special mode" with two blockquotes, `[[like this]]`. This special mode will create a multi-line raw string, which means you can make it span several lines and string escapes won't apply (we will see these later).
+
+The easiest example, and one you've seen already is with print:
+```lua
+print("Hello World!")
+```
+Here, `"Hello World!"` is a string. If you want to show a piece of text to the user, you'll be using a string!
+
+Often, you will want your strings to show information that might change, and not just a static piece of text. For this, you use string concatenation (which just means putting strings together).
+```lua
+local result = 30 + 12
+print("The result of the sum is " .. result .. "!")
+-- The result of the sum is 42!
+```
+Here, we have concatenated three values together:
+1. The string `"The result of the sum is "`
+2. The value of the variable `result`, which is a number: `42`
+3. The string `"!"`
+
+This results in a string joining all these three values. To use string concatenation, just put the values next to each other with two periods (`..`,not `:`) in between. Be careful — never sum (`+`) two strings together! In some languages, concatenation is the same as a sum. In Lua it is not, so always use `..` between strings!
+```lua
+-- This is valid!
+print("Hi " .. "Robert!")
+
+-- This is not valid.
+print("Hi " "Robert!")
+
+-- This is not valid.
+print("Hi " + "Robert!")
+```
+
+## Numbers
+A number is, you guessed it: a number! In some languages, numbers can have many different types: integers, doubles, floats... In Lua every number is simply a number, so no need to worry about that!
+
+Declaring a number is as easy as typing it out. If you want to do math on a number, you put the two numbers together, separated by a mathematical operator. Since you're using a computer, operators might look different from how you'd write these operations by hand. Don't worry — you'll learn them very quickly. The list of mathematical operators you can use is below:
+
+|Operator|Name          |Example   |
+|--------|--------------|----------|
+|+       |Addition      |`5+5 = 10`|
+|-       |Subtraction   |`8-5 = 3` |
+|*       |Multiplication|`4*3 = 12`|
+|/       |Division      |`6/2 = 3` |
+|^       |Exponentiation|`3^3 = 27`|
+
+There are more operations which aren't in this list: for example, square roots or logarithms. This is because these do not have an operator as they are less common or more difficult to transcribe, so they are done by functions instead.
+
+```lua
+local someNumber = 12
